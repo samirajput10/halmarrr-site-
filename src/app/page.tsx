@@ -6,6 +6,7 @@ import { DigitalIncubator } from '@/components/dashboard/DigitalIncubator';
 import { AssetTable } from '@/components/dashboard/AssetTable';
 import { WalletInfo } from '@/components/dashboard/WalletInfo';
 import { NFTWallet } from '@/components/dashboard/NFTWallet';
+import { StorageSection } from '@/components/dashboard/StorageSection';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -44,11 +45,12 @@ export default function DashboardPage() {
               <TabsList className="bg-white/40 border border-white/20 p-1">
                 <TabsTrigger value="wallet" className="text-[10px] font-bold uppercase data-[state=active]:bg-white data-[state=active]:text-primary">Wallet</TabsTrigger>
                 <TabsTrigger value="nft" className="text-[10px] font-bold uppercase data-[state=active]:bg-white data-[state=active]:text-primary">NFT Wallet</TabsTrigger>
+                <TabsTrigger value="storage" className="text-[10px] font-bold uppercase data-[state=active]:bg-white data-[state=active]:text-primary">Storage</TabsTrigger>
               </TabsList>
             </Tabs>
           </div>
 
-          {activeTab === 'wallet' ? (
+          {activeTab === 'wallet' && (
             <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-top-2 duration-500">
               <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
                 <Card className="lg:col-span-3 p-6 bg-white/80 backdrop-blur-md border-neutral-200 flex flex-col items-center justify-center gap-4 text-center">
@@ -78,9 +80,11 @@ export default function DashboardPage() {
                 <WalletInfo />
               </div>
             </div>
-          ) : (
-            <NFTWallet />
           )}
+
+          {activeTab === 'nft' && <NFTWallet />}
+          
+          {activeTab === 'storage' && <StorageSection />}
         </div>
 
         {/* Decorative Robot */}
