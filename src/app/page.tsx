@@ -16,7 +16,7 @@ export default function DashboardPage() {
   const backgroundImage = PlaceHolderImages.find(img => img.id === 'ethereal-mountains');
 
   return (
-    <div className="flex h-screen w-full relative overflow-hidden font-body">
+    <div className="flex h-screen w-full relative overflow-hidden font-body bg-neutral-50">
       {/* Global Background Image */}
       {backgroundImage && (
         <div className="fixed inset-0 z-0 opacity-30 pointer-events-none">
@@ -74,9 +74,9 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Robot Assistant Visual - Decorative */}
+        {/* Decorative Robot - Kept at low opacity as a subtle companion */}
         {robotImage && (
-          <div className="fixed right-0 bottom-0 pointer-events-none z-10 opacity-40 mix-blend-multiply transition-opacity hover:opacity-10 hidden xl:block">
+          <div className="fixed right-0 bottom-0 pointer-events-none z-10 opacity-20 mix-blend-multiply hidden xl:block">
             <Image 
               src={robotImage.imageUrl} 
               alt={robotImage.description}
