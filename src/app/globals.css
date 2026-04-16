@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 206 25% 90%; /* #DDE5EB */
-    --foreground: 210 5% 13%;
-    --card: 0 0% 100%;
-    --card-foreground: 210 5% 13%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 210 5% 13%;
-    --primary: 210 71% 42%; /* #1F6BB8 */
+    --background: 224 71% 4%; /* Deep dark background */
+    --foreground: 213 31% 91%;
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 215 20.2% 65.1%;
+    --primary: 210 71% 42%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 240 85% 68%; /* #6666F5 */
+    --secondary: 240 85% 68%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 210 10% 90%;
-    --muted-foreground: 210 10% 45%;
-    --accent: 240 85% 68%; /* #6666F5 */
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 210 10% 85%;
-    --input: 210 10% 85%;
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
     --ring: 210 71% 42%;
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 }
 
@@ -33,7 +33,7 @@
   }
   body {
     @apply bg-background text-foreground font-body overflow-hidden;
-    background: linear-gradient(180deg, #dfe7ea 0%, #e7ecef 38%, #edf2f4 100%);
+    background: radial-gradient(circle at top right, #0a0e1a 0%, #020408 100%);
   }
 }
 

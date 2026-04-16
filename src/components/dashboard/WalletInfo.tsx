@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -7,13 +6,13 @@ import { Copy, ShieldCheck, CreditCard } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
 const InfoItem = ({ label, value, subValue, icon: Icon, onAction }: any) => (
-  <Card className="p-4 bg-white/80 backdrop-blur-md border-neutral-200 group transition-all hover:border-primary/30">
+  <Card className="p-4 bg-white/5 backdrop-blur-xl border-white/10 group transition-all hover:border-primary/30">
     <div className="flex justify-between items-start mb-2">
-      <span className="text-[9px] font-bold text-neutral-400 uppercase tracking-widest">{label}</span>
-      {Icon && <Icon size={14} className="text-neutral-300 group-hover:text-primary transition-colors cursor-pointer" onClick={onAction} />}
+      <span className="text-[9px] font-bold text-neutral-500 uppercase tracking-widest">{label}</span>
+      {Icon && <Icon size={14} className="text-neutral-500 group-hover:text-primary transition-colors cursor-pointer" onClick={onAction} />}
     </div>
-    <div className="text-sm font-bold text-neutral-900 mb-1">{value}</div>
-    <div className="text-[10px] text-neutral-500">{subValue}</div>
+    <div className="text-sm font-bold text-white mb-1">{value}</div>
+    <div className="text-[10px] text-neutral-400">{subValue}</div>
   </Card>
 );
 

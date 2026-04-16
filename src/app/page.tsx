@@ -20,10 +20,10 @@ export default function DashboardPage() {
   const backgroundImage = PlaceHolderImages.find(img => img.id === 'ethereal-mountains');
 
   return (
-    <div className="flex h-screen w-full relative overflow-hidden font-body bg-neutral-50">
+    <div className="flex h-screen w-full relative overflow-hidden font-body bg-background">
       {/* Global Background Image */}
       {backgroundImage && (
-        <div className="fixed inset-0 z-0 opacity-30 pointer-events-none">
+        <div className="fixed inset-0 z-0 opacity-10 pointer-events-none">
           <Image 
             src={backgroundImage.imageUrl} 
             alt={backgroundImage.description}
@@ -42,10 +42,10 @@ export default function DashboardPage() {
           
           <div className="flex items-center gap-2 mb-2">
             <Tabs defaultValue="wallet" value={activeTab} onValueChange={setActiveTab} className="w-auto">
-              <TabsList className="bg-white/40 border border-white/20 p-1">
-                <TabsTrigger value="wallet" className="text-[10px] font-bold uppercase data-[state=active]:bg-white data-[state=active]:text-primary">Wallet</TabsTrigger>
-                <TabsTrigger value="nft" className="text-[10px] font-bold uppercase data-[state=active]:bg-white data-[state=active]:text-primary">NFT Wallet</TabsTrigger>
-                <TabsTrigger value="storage" className="text-[10px] font-bold uppercase data-[state=active]:bg-white data-[state=active]:text-primary">Storage</TabsTrigger>
+              <TabsList className="bg-white/5 border border-white/10 p-1">
+                <TabsTrigger value="wallet" className="text-[10px] font-bold uppercase data-[state=active]:bg-white/10 data-[state=active]:text-white text-neutral-400">Wallet</TabsTrigger>
+                <TabsTrigger value="nft" className="text-[10px] font-bold uppercase data-[state=active]:bg-white/10 data-[state=active]:text-white text-neutral-400">NFT Wallet</TabsTrigger>
+                <TabsTrigger value="storage" className="text-[10px] font-bold uppercase data-[state=active]:bg-white/10 data-[state=active]:text-white text-neutral-400">Storage</TabsTrigger>
               </TabsList>
             </Tabs>
           </div>
@@ -53,14 +53,14 @@ export default function DashboardPage() {
           {activeTab === 'wallet' && (
             <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-top-2 duration-500">
               <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-                <Card className="lg:col-span-3 p-6 bg-white/80 backdrop-blur-md border-neutral-200 flex flex-col items-center justify-center gap-4 text-center">
+                <Card className="lg:col-span-3 p-6 bg-white/5 backdrop-blur-xl border-white/10 flex flex-col items-center justify-center gap-4 text-center">
                   <div>
-                    <h3 className="text-sm font-semibold text-neutral-600 mb-1 uppercase tracking-tight">Total Balance</h3>
-                    <div className="text-4xl font-black text-neutral-900">$0.000141</div>
+                    <h3 className="text-sm font-semibold text-neutral-400 mb-1 uppercase tracking-tight">Total Balance</h3>
+                    <div className="text-4xl font-black text-white">$0.000141</div>
                   </div>
                   <div className="flex gap-3">
-                    <Button variant="outline" className="text-[11px] font-bold h-9 px-6 bg-white hover:bg-neutral-50 border-neutral-200 text-neutral-700">Send</Button>
-                    <Button variant="outline" className="text-[11px] font-bold h-9 px-6 bg-white hover:bg-neutral-50 border-neutral-200 text-neutral-700">Receive</Button>
+                    <Button variant="outline" className="text-[11px] font-bold h-9 px-6 bg-transparent hover:bg-white/10 border-white/10 text-white">Send</Button>
+                    <Button variant="outline" className="text-[11px] font-bold h-9 px-6 bg-transparent hover:bg-white/10 border-white/10 text-white">Receive</Button>
                     <Button className="text-[11px] font-bold h-9 px-6 bg-secondary hover:bg-secondary/90 text-white border-none">Swap USDT</Button>
                   </div>
                 </Card>
@@ -71,12 +71,12 @@ export default function DashboardPage() {
               </div>
 
               <div className="flex flex-col gap-3">
-                <h2 className="text-xs font-black text-neutral-900 uppercase tracking-widest ml-1">Digital Assets</h2>
+                <h2 className="text-xs font-black text-neutral-400 uppercase tracking-widest ml-1">Digital Assets</h2>
                 <AssetTable />
               </div>
 
               <div className="flex flex-col gap-3">
-                <h2 className="text-xs font-black text-neutral-900 uppercase tracking-widest ml-1">Wallet Info</h2>
+                <h2 className="text-xs font-black text-neutral-400 uppercase tracking-widest ml-1">Wallet Info</h2>
                 <WalletInfo />
               </div>
             </div>
@@ -89,7 +89,7 @@ export default function DashboardPage() {
 
         {/* Decorative Robot */}
         {robotImage && (
-          <div className="fixed right-0 bottom-0 pointer-events-none z-10 opacity-20 mix-blend-multiply hidden xl:block">
+          <div className="fixed right-0 bottom-0 pointer-events-none z-10 opacity-5 hidden xl:block">
             <Image 
               src={robotImage.imageUrl} 
               alt={robotImage.description}

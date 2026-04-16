@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -14,40 +13,40 @@ const assets = [
 
 export const AssetTable = () => {
   return (
-    <Card className="overflow-hidden bg-white/80 backdrop-blur-md border-neutral-200">
+    <Card className="overflow-hidden bg-white/5 backdrop-blur-xl border-white/10">
       <table className="w-full text-left border-collapse">
         <thead>
-          <tr className="bg-white/50">
-            <th className="p-3 text-[10px] font-bold text-neutral-500 uppercase tracking-wider w-[35%]">Coin</th>
-            <th className="p-3 text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Price</th>
-            <th className="p-3 text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Change</th>
-            <th className="p-3 text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Holdings</th>
-            <th className="p-3 text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Value</th>
+          <tr className="bg-white/5">
+            <th className="p-4 text-[10px] font-bold text-neutral-500 uppercase tracking-wider w-[35%]">Coin</th>
+            <th className="p-4 text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Price</th>
+            <th className="p-4 text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Change</th>
+            <th className="p-4 text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Holdings</th>
+            <th className="p-4 text-[10px] font-bold text-neutral-500 uppercase tracking-wider">Value</th>
           </tr>
         </thead>
         <tbody>
           {assets.map((asset, idx) => (
-            <tr key={idx} className="border-t border-neutral-100/50 hover:bg-neutral-50/50 transition-colors">
-              <td className="p-3">
+            <tr key={idx} className="border-t border-white/5 hover:bg-white/5 transition-colors">
+              <td className="p-4">
                 <div className="flex items-center gap-3">
-                  <div className={cn("w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold text-white", asset.iconColor)}>
+                  <div className={cn("w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-bold text-white", asset.iconColor)}>
                     {asset.icon}
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-neutral-900">{asset.name}</div>
+                    <div className="text-xs font-semibold text-white">{asset.name}</div>
                     <div className="text-[9px] text-neutral-500 font-bold uppercase">{asset.symbol}</div>
                   </div>
                 </div>
               </td>
-              <td className="p-3 text-xs text-neutral-700">{asset.price}</td>
+              <td className="p-4 text-xs text-neutral-300">{asset.price}</td>
               <td className={cn(
-                "p-3 text-xs font-semibold",
-                asset.change.startsWith('+') ? "text-emerald-600" : asset.change === '—' ? "text-neutral-400" : "text-rose-600"
+                "p-4 text-xs font-semibold",
+                asset.change.startsWith('+') ? "text-emerald-400" : asset.change === '—' ? "text-neutral-600" : "text-rose-400"
               )}>
                 {asset.change}
               </td>
-              <td className="p-3 text-xs text-neutral-700">{asset.holdings}</td>
-              <td className="p-3 text-xs text-neutral-900 font-bold">{asset.value}</td>
+              <td className="p-4 text-xs text-neutral-300">{asset.holdings}</td>
+              <td className="p-4 text-xs text-white font-bold">{asset.value}</td>
             </tr>
           ))}
         </tbody>
