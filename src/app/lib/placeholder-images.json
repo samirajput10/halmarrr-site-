@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "robot-assistant",
+      "description": "A sleek, futuristic robot assistant standing in a profile view.",
+      "imageUrl": "https://picsum.photos/seed/robot7/400/800",
+      "imageHint": "futuristic robot"
+    },
+    {
+      "id": "egg-icon",
+      "description": "A glowing digital collectible egg.",
+      "imageUrl": "https://picsum.photos/seed/egg1/200/200",
+      "imageHint": "digital egg"
+    }
+  ]
+}
