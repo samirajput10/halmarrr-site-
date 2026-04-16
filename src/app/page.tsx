@@ -1,9 +1,11 @@
+"use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Sidebar } from '@/components/dashboard/Sidebar';
 import { DigitalIncubator } from '@/components/dashboard/DigitalIncubator';
 import { AssetTable } from '@/components/dashboard/AssetTable';
 import { WalletInfo } from '@/components/dashboard/WalletInfo';
+import { NFTWallet } from '@/components/dashboard/NFTWallet';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -12,6 +14,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function DashboardPage() {
+  const [activeTab, setActiveTab] = useState('wallet');
   const robotImage = PlaceHolderImages.find(img => img.id === 'robot-assistant');
   const backgroundImage = PlaceHolderImages.find(img => img.id === 'ethereal-mountains');
 
@@ -37,7 +40,7 @@ export default function DashboardPage() {
         <div className="max-w-4xl mx-auto flex flex-col gap-6">
           
           <div className="flex items-center gap-2 mb-2">
-            <Tabs defaultValue="wallet" className="w-auto">
+            <Tabs defaultValue="wallet" value={activeTab} onValueChange={setActiveTab} className="w-auto">
               <TabsList className="bg-white/40 border border-white/20 p-1">
                 <TabsTrigger value="wallet" className="text-[10px] font-bold uppercase data-[state=active]:bg-white data-[state=active]:text-primary">Wallet</TabsTrigger>
                 <TabsTrigger value="nft" className="text-[10px] font-bold uppercase data-[state=active]:bg-white data-[state=active]:text-primary">NFT Wallet</TabsTrigger>
@@ -45,36 +48,42 @@ export default function DashboardPage() {
             </Tabs>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-            <Card className="lg:col-span-3 p-6 bg-white/80 backdrop-blur-md border-neutral-200 flex flex-col items-center justify-center gap-4 text-center">
-              <div>
-                <h3 className="text-sm font-semibold text-neutral-600 mb-1 uppercase tracking-tight">Total Balance</h3>
-                <div className="text-4xl font-black text-neutral-900">$0.000141</div>
+          {activeTab === 'wallet' ? (
+            <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-top-2 duration-500">
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+                <Card className="lg:col-span-3 p-6 bg-white/80 backdrop-blur-md border-neutral-200 flex flex-col items-center justify-center gap-4 text-center">
+                  <div>
+                    <h3 className="text-sm font-semibold text-neutral-600 mb-1 uppercase tracking-tight">Total Balance</h3>
+                    <div className="text-4xl font-black text-neutral-900">$0.000141</div>
+                  </div>
+                  <div className="flex gap-3">
+                    <Button variant="outline" className="text-[11px] font-bold h-9 px-6 bg-white hover:bg-neutral-50 border-neutral-200 text-neutral-700">Send</Button>
+                    <Button variant="outline" className="text-[11px] font-bold h-9 px-6 bg-white hover:bg-neutral-50 border-neutral-200 text-neutral-700">Receive</Button>
+                    <Button className="text-[11px] font-bold h-9 px-6 bg-secondary hover:bg-secondary/90 text-white border-none">Swap USDT</Button>
+                  </div>
+                </Card>
+                
+                <div className="lg:col-span-1">
+                  <DigitalIncubator className="h-full" />
+                </div>
               </div>
-              <div className="flex gap-3">
-                <Button variant="outline" className="text-[11px] font-bold h-9 px-6 bg-white hover:bg-neutral-50 border-neutral-200 text-neutral-700">Send</Button>
-                <Button variant="outline" className="text-[11px] font-bold h-9 px-6 bg-white hover:bg-neutral-50 border-neutral-200 text-neutral-700">Receive</Button>
-                <Button className="text-[11px] font-bold h-9 px-6 bg-secondary hover:bg-secondary/90 text-white border-none">Swap USDT</Button>
+
+              <div className="flex flex-col gap-3">
+                <h2 className="text-xs font-black text-neutral-900 uppercase tracking-widest ml-1">Digital Assets</h2>
+                <AssetTable />
               </div>
-            </Card>
-            
-            <div className="lg:col-span-1">
-              <DigitalIncubator />
+
+              <div className="flex flex-col gap-3">
+                <h2 className="text-xs font-black text-neutral-900 uppercase tracking-widest ml-1">Wallet Info</h2>
+                <WalletInfo />
+              </div>
             </div>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <h2 className="text-xs font-black text-neutral-900 uppercase tracking-widest ml-1">Digital Assets</h2>
-            <AssetTable />
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <h2 className="text-xs font-black text-neutral-900 uppercase tracking-widest ml-1">Wallet Info</h2>
-            <WalletInfo />
-          </div>
+          ) : (
+            <NFTWallet />
+          )}
         </div>
 
-        {/* Decorative Robot - Kept at low opacity as a subtle companion */}
+        {/* Decorative Robot */}
         {robotImage && (
           <div className="fixed right-0 bottom-0 pointer-events-none z-10 opacity-20 mix-blend-multiply hidden xl:block">
             <Image 

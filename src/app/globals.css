@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -39,9 +38,29 @@
 }
 
 .egg-gradient {
-  background: linear-gradient(180deg, #a08432 0%, #d5bf73 32%, #a4862c 100%);
+  background: linear-gradient(180deg, #8d7623 0%, #d1bc62 50%, #8d7422 100%);
 }
 
-.egg-highlight {
-  background: linear-gradient(180deg, #c0a14b, #9c7c1f);
+.egg-element {
+  @apply relative rounded-[50%_50%_44%_44%/58%_58%_38%_38%] shadow-[inset_0_0_0_3px_rgba(255,248,203,0.55)];
+  background: linear-gradient(180deg, #8d7623 0%, #d1bc62 50%, #8d7422 100%);
+}
+
+.egg-element::before,
+.egg-element::after {
+  content: "";
+  @apply absolute left-1/2 -translate-x-1/2 rounded-full;
+  background: linear-gradient(180deg, #f1e6b2, #a88b2a);
+}
+
+.egg-element::before {
+  width: 85%;
+  height: 22%;
+  bottom: 36%;
+}
+
+.egg-element::after {
+  width: 70%;
+  height: 18%;
+  bottom: 15%;
 }
