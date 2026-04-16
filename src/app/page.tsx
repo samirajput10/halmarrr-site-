@@ -23,13 +23,14 @@ export default function DashboardPage() {
     <div className="flex h-screen w-full relative overflow-hidden font-body bg-background">
       {/* Global Background Image */}
       {backgroundImage && (
-        <div className="fixed inset-0 z-0 opacity-10 pointer-events-none">
+        <div className="fixed inset-0 z-0 opacity-30 pointer-events-none">
           <Image 
             src={backgroundImage.imageUrl} 
             alt={backgroundImage.description}
             fill
             className="object-cover"
             priority
+            unoptimized
             data-ai-hint={backgroundImage.imageHint}
           />
         </div>

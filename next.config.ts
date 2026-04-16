@@ -28,6 +28,18 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'i.postimg.cc',
+        port: '',
+        pathname: '/**',
+      },
+    ],
+  },
+  experimental: {
+    allowedDevOrigins: [
+      '6000-firebase-studio-1776329438083.cluster-m7dwy2bmizezqukxkuxd55k5ka.cloudworkstations.dev',
+      '*.cloudworkstations.dev'
     ],
   },
 };

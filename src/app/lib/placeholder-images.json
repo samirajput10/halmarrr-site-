@@ -1,4 +1,3 @@
-
 {
   "placeholderImages": [
     {
@@ -15,15 +14,15 @@
     },
     {
       "id": "ethereal-mountains",
-      "description": "Ethereal painted mountain landscape with soft clouds.",
-      "imageUrl": "https://picsum.photos/seed/ethereal8/1920/1080",
-      "imageHint": "ethereal mountains"
+      "description": "Custom dashboard background landscape.",
+      "imageUrl": "https://i.postimg.cc/3NQL0dgF/freepik-extract-the-background-an-2796818183-(1).png",
+      "imageHint": "abstract landscape"
     },
     {
       "id": "nft-legendary",
-      "description": "Legendary crystal shard NFT.",
-      "imageUrl": "https://picsum.photos/seed/nft1/400/600",
-      "imageHint": "crystal shard"
+      "description": "Legendary digital collectible.",
+      "imageUrl": "https://i.postimg.cc/rwDpzmQT/Screenshot-2026-04-16-143646.png",
+      "imageHint": "legendary asset"
     },
     {
       "id": "nft-epic",
