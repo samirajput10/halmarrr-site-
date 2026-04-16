@@ -34,34 +34,9 @@
   }
   body {
     @apply bg-background text-foreground font-body overflow-hidden;
-    background: radial-gradient(circle at 22% 88%, rgba(160, 175, 180, 0.18), transparent 28%),
-                radial-gradient(circle at 66% 0%, rgba(255,255,255,0.45), transparent 35%),
-                linear-gradient(180deg, #dfe7ea 0%, #e7ecef 38%, #edf2f4 100%);
+    background: linear-gradient(180deg, #dfe7ea 0%, #e7ecef 38%, #edf2f4 100%);
   }
 }
-
-.mountains {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  opacity: 0.15;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.mountains::before,
-.mountains::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 300px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(170,185,192,0.18));
-  clip-path: polygon(0 100%, 10% 68%, 18% 86%, 30% 48%, 40% 78%, 52% 36%, 62% 74%, 73% 50%, 82% 83%, 91% 62%, 100% 100%);
-}
-
-.mountains::before { top: 20px; transform: scaleX(0.88); }
-.mountains::after { top: 80px; opacity: 0.7; transform: scaleX(1.1); }
 
 .egg-gradient {
   background: linear-gradient(180deg, #a08432 0%, #d5bf73 32%, #a4862c 100%);

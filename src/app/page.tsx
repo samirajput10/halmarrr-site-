@@ -13,10 +13,23 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function DashboardPage() {
   const robotImage = PlaceHolderImages.find(img => img.id === 'robot-assistant');
+  const backgroundImage = PlaceHolderImages.find(img => img.id === 'ethereal-mountains');
 
   return (
     <div className="flex h-screen w-full relative overflow-hidden font-body">
-      <div className="mountains" />
+      {/* Global Background Image */}
+      {backgroundImage && (
+        <div className="fixed inset-0 z-0 opacity-30 pointer-events-none">
+          <Image 
+            src={backgroundImage.imageUrl} 
+            alt={backgroundImage.description}
+            fill
+            className="object-cover"
+            priority
+            data-ai-hint={backgroundImage.imageHint}
+          />
+        </div>
+      )}
       
       <Sidebar />
       
@@ -63,7 +76,7 @@ export default function DashboardPage() {
 
         {/* Robot Assistant Visual - Decorative */}
         {robotImage && (
-          <div className="fixed right-0 bottom-0 pointer-events-none z-0 opacity-40 mix-blend-multiply transition-opacity hover:opacity-10 hidden xl:block">
+          <div className="fixed right-0 bottom-0 pointer-events-none z-10 opacity-40 mix-blend-multiply transition-opacity hover:opacity-10 hidden xl:block">
             <Image 
               src={robotImage.imageUrl} 
               alt={robotImage.description}
@@ -75,12 +88,6 @@ export default function DashboardPage() {
           </div>
         )}
       </main>
-
-      {/* Decorative Top Shards */}
-      <div className="fixed top-10 right-10 w-24 h-24 pointer-events-none opacity-20">
-        <div className="absolute top-0 right-10 w-8 h-12 bg-white rotate-45" style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }} />
-        <div className="absolute top-6 right-0 w-10 h-10 bg-white -rotate-12" style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }} />
-      </div>
 
       <Toaster />
     </div>

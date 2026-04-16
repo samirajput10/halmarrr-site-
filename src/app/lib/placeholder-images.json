@@ -12,6 +12,12 @@
       "description": "A glowing digital collectible egg.",
       "imageUrl": "https://picsum.photos/seed/egg1/200/200",
       "imageHint": "digital egg"
+    },
+    {
+      "id": "ethereal-mountains",
+      "description": "Ethereal painted mountain landscape with soft clouds.",
+      "imageUrl": "https://picsum.photos/seed/ethereal8/1920/1080",
+      "imageHint": "ethereal mountains"
     }
   ]
 }
